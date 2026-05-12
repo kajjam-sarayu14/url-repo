@@ -1,25 +1,38 @@
-import './App.css'
+import './App.css';
+import './index.css';
+
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+
 import Home from './Pages/Home/Home';
 import LoginPage from './Pages/LoginPage/LoginPage';
-import './index.css';
+
 import PrivateRoute from './Components/PrivateRoute/PrivateRoute';
 import { HeaderMegaMenu } from './Components/Navbar/HeaderMegaMenu';
 
+import '@mantine/core/styles.css';
+
+import { MantineProvider } from '@mantine/core';
+import ProfilePage from './Pages/Profile/ProfilePage';
 
 function App() {
   return (
-    <Router>
-        <HeaderMegaMenu/>
-        <Routes>
-            <Route path='/' element={<Home/>}/>
-            <Route path='/login' element={<LoginPage/>} />
-            <Route element={<PrivateRoute/>}>
+    <MantineProvider>
+      <Router>
+        <HeaderMegaMenu />
 
-            </Route>
+        <Routes>
+          <Route path='/' element={<Home />} />
+
+          <Route path='/login' element={<LoginPage />} />
+          <Route path='/profile' element={<ProfilePage/>} />
+
+          <Route element={<PrivateRoute />}>
+            {/* Protected routes go here */}
+          </Route>
         </Routes>
-    </Router>
-  )
+      </Router>
+    </MantineProvider>
+  );
 }
 
-export default App
+export default App;

@@ -33,8 +33,8 @@ export function HeaderMegaMenu() {
       key={link.to}
       to={link.to}
       className={({ isActive }) =>
-        `${classes.link} ${isActive ? classes.activeLink : ''}`
-      }
+  `${classes.link} ${isActive ? classes.activeLink : ''}`
+}
       onClick={closeDrawer}
     >
       {link.label}

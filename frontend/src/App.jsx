@@ -13,6 +13,8 @@ import '@mantine/core/styles.css';
 
 import { MantineProvider } from '@mantine/core';
 import ProfilePage from './Pages/Profile/ProfilePage';
+import UrlShortner from './Pages/ShortUrls/UrlShortner';
+import UrlHistory from './Pages/ShortUrls/UrlHistory';
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
 
           <Route path='/login' element={<LoginPage />} />
           <Route path='/profile' element={<ProfilePage/>} />
+          <Route path='/url-shortner' element={<UrlShortner />} />
+           <Route path='/url-history' element={<UrlHistory />} />
 
           <Route element={<PrivateRoute />}>
             {/* Protected routes go here */}
